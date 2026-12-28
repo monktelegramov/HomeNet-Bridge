@@ -1,0 +1,41 @@
+name: Bug report / Ошибка
+description: Report a reproducible problem without sharing network secrets.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include QR codes, invitations, keys, IP addresses, device names or traffic captures. For security reports, use SECURITY.md.
+        Не прикладывайте QR-коды, ключи, IP-адреса, имена устройств или сетевые дампы. Об уязвимостях сообщайте по инструкции SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: HomeNet version and OS / Версия приложения и ОС
+      placeholder: "0.1.0-alpha.1 · Windows 11 x64"
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component / Компонент
+      options:
+        - Windows server
+        - Windows client
+        - Android
+        - iOS
+        - Relay
+        - Docs or installation
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Шаги для повторения
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual result / Ожидание и результат
+    validations:
+      required: true

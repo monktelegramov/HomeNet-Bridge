@@ -1,0 +1,23 @@
+serverAddr = "{{ .Envs.HNB_RELAY_HOST }}"
+serverPort = 7000
+auth.method = "token"
+auth.token = "{{ .Envs.HNB_RELAY_TOKEN }}"
+transport.tls.enable = true
+transport.tls.serverName = "{{ .Envs.HNB_RELAY_HOST }}"
+transport.tls.certFile = "client.pem"
+transport.tls.keyFile = "client.key"
+transport.tls.trustedCaFile = "ca.pem"
+
+[[proxies]]
+name = "homenet-pairing"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 51821
+remotePort = 51821
+
+[[proxies]]
+name = "homenet-wireguard"
+type = "udp"
+localIP = "127.0.0.1"
+localPort = 51820
+remotePort = 51820

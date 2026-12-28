@@ -1,0 +1,17 @@
+*.exe
+*.dll
+*.pdb
+*.db*
+*.sqlite*
+*.dpapi
+*.conf
+*.pem
+*.key
+*.log
+.env
+build/
+dist/
+*.local.toml
+invite*.png
+.vscode/
+.DS_Store

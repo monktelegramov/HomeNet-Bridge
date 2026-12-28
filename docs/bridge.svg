@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="258" viewBox="0 0 1200 258" role="img" aria-labelledby="title desc">
+  <title id="title">HomeNet Bridge</title>
+  <desc id="desc">A WireGuard connection from a laptop to your own Windows home server.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".3">
+      <stop stop-color="#080e19"/><stop offset="1" stop-color="#112339"/>
+    </linearGradient>
+    <linearGradient id="link"><stop stop-color="#87aaff"/><stop offset="1" stop-color="#64f5cc"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.25" fill="#709bbd" opacity=".24"/></pattern>
+  </defs>
+  <rect width="1200" height="258" rx="26" fill="url(#bg)"/>
+  <rect x="650" width="550" height="258" rx="26" fill="url(#grid)"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="60" y="64" fill="#64f5cc" font-size="16" font-weight="600" letter-spacing="3.5">SELF-HOSTED  /  WIREGUARD</text>
+    <text x="55" y="145" font-size="75" letter-spacing="-3.2" fill="#f3f7ff" font-weight="700">HomeNet<tspan fill="#64f5cc" font-weight="400"> Bridge</tspan></text>
+    <text x="60" y="200" font-size="25" fill="#b9c9de">Your home network, wherever you go.</text>
+  </g>
+  <g fill="none" stroke="#64f5cc">
+    <circle cx="1020" cy="129" r="162" opacity=".09"/><circle cx="1020" cy="129" r="132" opacity=".15"/>
+    <circle cx="1020" cy="129" r="102" opacity=".28"/><circle cx="1020" cy="129" r="86" opacity=".7" stroke-width="5" stroke-dasharray="1 9"/>
+    <path d="M804 129H948" stroke="url(#link)" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 11"/>
+    <circle cx="1020" cy="129" r="69" fill="#0c2530" stroke-width="2"/>
+    <circle cx="753" cy="129" r="51" fill="#121e37" stroke="#87aaff" stroke-width="2"/>
+    <g stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M985 123l35-30 35 30m-61-5v42h18v-23h16v23h18v-42"/>
+      <path d="M731 142v-27h44v27m-51 2h58" stroke="#a1bbff"/>
+    </g>
+    <circle cx="875" cy="129" r="14" fill="#11253a" stroke="#70d8e4" stroke-width="2"/>
+    <path d="M869 129l4 4 8-8" stroke="#70d8e4" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+</svg>

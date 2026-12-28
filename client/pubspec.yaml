@@ -1,0 +1,23 @@
+name: homenet_bridge
+description: "WireGuard client for HomeNet Bridge."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  crypto: ^3.0.8
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  mobile_scanner: ^7.5.1
+  sqlite3: ^3.9.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
