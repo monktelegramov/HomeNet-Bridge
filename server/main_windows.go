@@ -4,12 +4,15 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/skip2/go-qrcode"
+	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/svc"
+	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
 	"io"
 	"net/http"
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -30,7 +33,20 @@ func execute() error {
 		return usage
 	}
 	method, route := "GET", "/devices"
+	var body io.Reader
+	var phoneKey wgtypes.Key
 	switch os.Args[1] {
+	case "wireguard-qr":
+		if typ, err := windows.GetFileType(windows.Handle(os.Stdout.Fd())); err != nil || typ != windows.FILE_TYPE_PIPE {
+			return fmt.Errorf("Use HomeNet.exe to display this sensitive QR")
+		}
+		phoneKey, e = wgtypes.GeneratePrivateKey()
+		if e != nil {
+			return e
+		}
+		defer clear(phoneKey[:])
+		body = strings.NewReader(phoneKey.PublicKey().String())
+		method, route = "POST", "/wireguard"
 	case "service":
 		return svc.Run("HomeNetBridge", service{dir})
 	case "devices":
@@ -54,7 +70,7 @@ func execute() error {
 	if e != nil {
 		return e
 	}
-	r, e := http.NewRequest(method, "http://"+local+route, nil)
+	r, e := http.NewRequest(method, "http://"+local+route, body)
 	if e != nil {
 		return e
 	}
@@ -69,6 +85,18 @@ func execute() error {
 		return fmt.Errorf("local API: %s", res.Status)
 	}
 	switch route {
+	case "/wireguard":
+		var profile phoneProfile
+		if e = json.NewDecoder(io.LimitReader(res.Body, 4096)).Decode(&profile); e != nil {
+			return e
+		}
+		png, e := profile.qr(phoneKey)
+		if e != nil {
+			return e
+		}
+		defer clear(png)
+		_, e = os.Stdout.Write(png)
+		return e
 	case "/invite":
 		b, e := io.ReadAll(res.Body)
 		if e != nil {

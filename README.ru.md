@@ -1,9 +1,9 @@
 <p align="center"><img src="docs/bridge.svg" width="100%" alt="HomeNet Bridge — доступ к домашней сети через WireGuard"></p>
 
 <p align="center">
-  <strong><a href="https://github.com/monktelegramov/HomeNet-Bridge/releases/download/v0.1.0-alpha.1/HomeNet-Bridge-windows-x64.zip">Скачать для Windows x64</a></strong> ·
-  <a href="https://github.com/monktelegramov/HomeNet-Bridge/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt">Проверить SHA-256</a> ·
-  <a href="https://github.com/monktelegramov/HomeNet-Bridge/releases/tag/v0.1.0-alpha.1">Что в релизе</a> ·
+  <strong><a href="https://github.com/monktelegramov/HomeNet-Bridge/releases/download/v0.1.0-alpha.2/HomeNet-Bridge-windows-x64.zip">Скачать для Windows x64</a></strong> ·
+  <a href="https://github.com/monktelegramov/HomeNet-Bridge/releases/download/v0.1.0-alpha.2/SHA256SUMS.txt">Проверить SHA-256</a> ·
+  <a href="https://github.com/monktelegramov/HomeNet-Bridge/releases/tag/v0.1.0-alpha.2">Что в релизе</a> ·
   <a href="README.md">English</a>
 </p>
 
@@ -17,16 +17,27 @@
   <img src="docs/welcome.png" width="24.7%" alt="Приветственный экран в мобильной компоновке">
 </p>
 
+## Windows + iPhone через WireGuard
+
+Скачай **архив для Windows x64** по ссылке выше и нажми «Извлечь всё». В Code → Download ZIP лежат только исходники. Установи [WireGuard на ПК](https://www.wireguard.com/install/) и [на iPhone](https://apps.apple.com/app/wireguard/id1441195209).
+
+1. Подключи телефон к домашнему Wi-Fi. ПК может быть подключён кабелем к тому же роутеру. Запусти **HomeNet.exe** в корне распакованной папки и нажми «Настроить iPhone». Проверь выбранный адаптер и адрес ПК.
+2. Мастер установит службу, разрешит один UDP-порт для локальной подсети, включит пересылку IPv4 и создаст WinNAT. При конфликте с сетью 10.71.0.0/24 отмени установку.
+3. На iPhone в приложении WireGuard нажми «+» → «Сканировать QR-код». Сохрани туннель и включи его. **В QR содержится приватный ключ.** Не фотографируй и не отправляй код. Через две минуты окно закроется. Сам ключ действует до отзыва доступа по ID на ПК.
+4. Открой сайт на телефоне. Кнопка «Проверить подключение» на ПК показывает список устройств и время рукопожатия. Если на ПК работает другой VPN, проверь внешний IP телефона. При отключении VPN трафик может выйти напрямую.
+
+Этот мастер рассчитан **на домашнюю сеть**. Вне дома локальный IP недоступен. Для мобильного интернета потребуется отдельная настройка внешнего адреса и проброса порта либо [ретранслятора](relay/README.md). Клиент Windows нужен только для второго ПК.
+
 ## Возможности
 
-- Приглашение действует пять минут и срабатывает один раз. Приватный ключ устройства остаётся на нём.
+- Приглашение для клиента HomeNet действует пять минут и срабатывает один раз. Приватный ключ устройства остаётся на нём.
 - Список устройств и отзыв доступа доступны на домашнем ПК. API управления принимает только локальные запросы.
 - Клиент показывает последнее рукопожатие, скорость и объём передачи. Внешний IP проверяется по запросу.
 - Если оператор использует CGNAT, можно настроить собственный [ретранслятор frp](relay/README.md).
 
-Готовая сборка доступна для Windows x64. В репозитории есть исходники Android и iOS. На физических телефонах приложения пока не проверены.
+Готовая сборка доступна для Windows x64. В репозитории есть исходники Android и iOS. Собственные мобильные приложения HomeNet пока не проверены на устройствах. Подключение iPhone через официальный WireGuard проверено в домашней сети.
 
-## Быстрый старт на Windows
+## Два ПК с Windows и подключение извне
 
 Нужны два отдельных компьютера x64, Windows 10/11 с PowerShell, правами администратора, официальным [WireGuard](https://www.wireguard.com/install/) и [Visual C++ Redistributable x64](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist). На шлюзе нужны модуль NetNat и свободная подсеть 10.71.0.0/24. Учитывайте конфликты с Hyper-V и контейнерами. На тестовой сети используйте профиль Private. Выберите доступное клиенту DNS-имя или IP сервера.
 

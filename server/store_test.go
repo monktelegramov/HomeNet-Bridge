@@ -65,7 +65,7 @@ func TestEnrollment(t *testing.T) {
 }
 func TestLocalOnly(t *testing.T) {
 	token := secret()
-	h := admin(token, nil, func() ([]Device, error) { return nil, nil }, nil)
+	h := admin(token, nil, func() ([]Device, error) { return nil, nil }, nil, nil)
 	for _, tc := range []struct {
 		auth, origin string
 		code         int

@@ -7,8 +7,11 @@ import (
 	"strconv"
 )
 
-func admin(token string, invitation func() (any, error), devices func() ([]Device, error), revoke func(int) error) http.Handler {
+func admin(token string, invitation func() (any, error), devices func() ([]Device, error), revoke func(int) error, phone http.HandlerFunc) http.Handler {
 	mux := http.NewServeMux()
+	if phone != nil {
+		mux.HandleFunc("POST /wireguard", phone)
+	}
 	mux.HandleFunc("POST /invite", func(w http.ResponseWriter, r *http.Request) {
 		q, err := invitation()
 		if err != nil {

@@ -4,6 +4,7 @@ Push-Location (Join-Path $PSScriptRoot '..')
 try {
   $null=New-Item -ItemType Directory -Force -Path $Destination
   $dest=(Resolve-Path $Destination).Path
+  & "$PSScriptRoot\launcher.ps1" -Destination $dest
   go test ./...
   if($LASTEXITCODE){throw 'Go tests failed'}
   go build -trimpath -o "$dest\home-server.exe" ./server

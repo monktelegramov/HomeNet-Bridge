@@ -7,11 +7,17 @@ param(
  [string]$Dns='1.1.1.1',
  [ValidateRange(1,253)][int]$Limit=10,
  [string]$IPv6='fd71:71:71::/64',
+ [ValidatePattern('^[\p{L}\d][\p{L}\d _().-]{0,100}$')][string]$PhoneAdapter,
  [switch]$Relay,
  [switch]$Update
 )
 $ErrorActionPreference='Stop'
 if(-not [Environment]::Is64BitProcess){throw 'Use 64-bit PowerShell'}
+if($PhoneAdapter){
+ if($Role -ne 'Server' -or $Relay -or $Update){throw 'PhoneAdapter is for a new direct server only'}
+ $adapter=Get-NetAdapter -Name $PhoneAdapter -ErrorAction Stop
+ if(!$adapter.HardwareInterface -or $adapter.Status -ne 'Up'){throw 'Choose the active physical Ethernet or Wi-Fi adapter'}
+}
 $wg=Join-Path $env:ProgramFiles 'WireGuard\wireguard.exe'
 if(!(Test-Path -LiteralPath $wg)){throw 'Install official WireGuard for Windows first'}
 if((Get-AuthenticodeSignature $wg).Status -ne 'Valid'){throw 'Invalid WireGuard signature'}
@@ -48,13 +54,15 @@ $bin="$dir\home-server.exe"
 if($Update){Stop-Service HomeNetBridge}
 Copy-Item "$PSScriptRoot\home-server.exe" -Destination $bin -Force
 if(!$Update){
- $bind=if($Relay){'127.0.0.1'}else{'0.0.0.0'}
+ $bind=if($Relay -or $PhoneAdapter){'127.0.0.1'}else{'0.0.0.0'}
  $config=@{Host=$Endpoint;Name=$Name;DNS=$Dns;IPv6=$IPv6;Bind=$bind;Port=51821;UDP=51820;Limit=$Limit}|ConvertTo-Json
  [IO.File]::WriteAllText("$dir\config.json",$config,[Text.UTF8Encoding]::new($false))
  $null=New-Service -Name HomeNetBridge -BinaryPathName ('"'+$bin+'" service') -DisplayName 'HomeNet Bridge' -StartupType Automatic
  sc.exe failure HomeNetBridge reset= 86400 actions= restart/10000/restart/30000/restart/60000
- sc.exe failureflag HomeNetBridge 1
- if(!$Relay){
+ sc.exe failureflag HomeNetBridge 0
+ if($PhoneAdapter){
+   $null=New-NetFirewallRule -DisplayName 'HomeNet Bridge 51820' -Group 'HomeNet Bridge' -Direction Inbound -Action Allow -Protocol UDP -LocalPort 51820 -RemoteAddress LocalSubnet -Profile Any -InterfaceAlias $PhoneAdapter
+ }elseif(!$Relay){
    foreach($entry in @(@('UDP',51820),@('TCP',51821))){
      $null=New-NetFirewallRule -DisplayName "HomeNet Bridge $($entry[1])" -Group 'HomeNet Bridge' -Direction Inbound -Action Allow -Protocol $entry[0] -LocalPort $entry[1] -Profile Private
    }

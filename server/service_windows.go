@@ -165,7 +165,7 @@ func serve(ctx context.Context, dir string) error {
 	if e = winwg.Write(filepath.Join(dir, "admin.token"), []byte(token)); e != nil {
 		return e
 	}
-	h := admin(token, func() (any, error) { q, e := s.issue(); return api.Invite(cert, q), e }, s.status, s.revoke)
+	h := admin(token, func() (any, error) { q, e := s.issue(); return api.Invite(cert, q), e }, s.status, s.revoke, phoneHandler(s, api))
 	const timeout = 10 * time.Second
 	a := &http.Server{Addr: local, Handler: h, ReadTimeout: timeout, WriteTimeout: timeout, IdleTimeout: timeout}
 	b := &http.Server{Addr: net.JoinHostPort(c.Bind, fmt.Sprint(c.Port)), Handler: api.Public(s.register), ReadTimeout: timeout, WriteTimeout: timeout, IdleTimeout: timeout, MaxHeaderBytes: 8192, TLSConfig: &tls.Config{MinVersion: tls.VersionTLS13, Certificates: []tls.Certificate{cert}}}
