@@ -1,0 +1,65 @@
+name: Build and verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+      - run: go mod verify
+      - run: go vet ./...
+      - run: ./scripts/build.ps1
+      - run: ./scripts/interop.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-unsigned
+          path: dist/
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+      - working-directory: client
+        run: |
+          flutter pub get
+          flutter test
+          flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-debug
+          path: client/build/app/outputs/flutter-apk/app-debug.apk
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+      - working-directory: client
+        run: |
+          flutter pub get
+          flutter build ios --release --no-codesign
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go test -race -count=1 ./server ./coordinator
